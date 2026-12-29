@@ -1,0 +1,10 @@
+# 사진과 학습 산출물은 올리지 않는다
+*.jpg
+*.jpeg
+*.png
+*.pt
+*.cache
+dataset/images/
+runs/
+__pycache__/
+.venv/

@@ -1,0 +1,5 @@
+# path를 적지 않으면 이 파일이 있는 폴더가 기준이 된다
+train: images/train
+val: images/val
+test: images/test
+names: {0: excavator, 1: dump_truck, 2: wheel_loader}
