@@ -34,7 +34,9 @@ YOLO11s(COCO 사전학습), 입력 640, 배치 16, 100에폭, patience 20, seed 
 
 ## 오답 분석
 
-확신도 0.25 기준으로 247대 중 191대를 맞혔다. 목록은 [오답목록.csv](results/exp1/오답목록.csv)에 있다.
+확신도 0.25 기준으로 247대 중 191대를 맞혔다. 목록은 [오답목록.csv](results/exp1/오답목록.csv), 그림은 [사례 폴더](results/exp1/사례)에 있다. 오답 그림은 초록이 정답, 빨강이 모델 예측이다.
+
+![오답 사례](results/exp1/사례/오답01.jpg)
 
 | 장비 크기 (사진 한 변 대비) | 맞힘 |
 |---|---:|
@@ -46,13 +48,25 @@ YOLO11s(COCO 사전학습), 입력 640, 배치 16, 100에폭, patience 20, seed 
 - 불도저를 덤프트럭으로 잘못 잡은 사진이 있다(0036, 1400).
 - 그래서 2차에서는 입력 크기를 640에서 960으로 바꾼다.
 
+## 파일 구성
+
+| 파일 | 내용 |
+|---|---|
+| `dataset/` | 라벨 1,500장(YOLO 형식), 분할 목록, 분할 기준 |
+| `make_split.py`, `split_inputs/` | 분할 코드와 입력값. 실행하면 `split.csv`와 같은 결과가 나온다 |
+| `prepare_dataset.py` | 사진을 분할대로 복사 |
+| `train.py`, `evaluate.py`, `error_analysis.py` | 학습, 평가, 오답 분석 |
+| `weights/exp1_best.pt` | 학습된 1차 모델 |
+| `results/exp1/` | 학습 기록, 학습 곡선, 혼동행렬, PR 곡선, 맞힌·틀린 사례 |
+
 ## 실행 방법
 
-사진은 공개 저장소에 올리지 않았다. 사진 폴더를 따로 준비해야 한다.
+원본 사진 1,500장은 공개 저장소에 올리지 않았다. 학습과 평가를 하려면 사진 폴더를 따로 준비해야 한다.
 
 ```
 pip install ultralytics==8.4.265
 python prepare_dataset.py <사진 폴더>
 python train.py
-python evaluate.py runs/exp1/weights/best.pt 640
+python evaluate.py weights/exp1_best.pt 640
+python error_analysis.py weights/exp1_best.pt 640 오답_exp1
 ```
