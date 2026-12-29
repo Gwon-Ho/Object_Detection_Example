@@ -1,10 +1,8 @@
-# 사진과 학습 산출물은 올리지 않는다
-*.jpg
-*.jpeg
-*.png
-*.pt
-*.cache
+# 원본 사진과 중간 산출물은 올리지 않는다
 dataset/images/
 runs/
+오답_*/
+*.cache
+/yolo*.pt
 __pycache__/
 .venv/
