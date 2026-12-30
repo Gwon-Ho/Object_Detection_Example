@@ -1,0 +1,16 @@
+/labeling/
+
+/.dino312/
+/.dino312.zip
+
+/*.pdf
+/models/
+/dataset/images/
+/dataset/labels/
+/runs/
+/yolo*.pt
+*.cache
+*.zip
+__pycache__/
+.venv/
+.env

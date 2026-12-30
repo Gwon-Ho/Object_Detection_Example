@@ -1,0 +1,4 @@
+train: images/train
+val: images/val
+test: images/test
+names: [excavator, dump_truck, wheel_loader]
